@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#1f5c3a"/>
+  <circle cx="256" cy="196" r="120" fill="#fbf6ee" opacity="0.12"/>
+  <!-- Tree canopy -->
+  <circle cx="256" cy="150" r="58" fill="#e0a526"/>
+  <circle cx="196" cy="196" r="46" fill="#c96f3b"/>
+  <circle cx="316" cy="196" r="46" fill="#c96f3b"/>
+  <circle cx="256" cy="216" r="52" fill="#e0a526"/>
+  <!-- Trunk -->
+  <rect x="240" y="236" width="32" height="96" rx="12" fill="#fbf6ee"/>
+  <!-- Roots -->
+  <path d="M256 320 C 236 356, 200 362, 170 386" fill="none" stroke="#fbf6ee" stroke-width="22" stroke-linecap="round"/>
+  <path d="M256 320 C 276 356, 312 362, 342 386" fill="none" stroke="#fbf6ee" stroke-width="22" stroke-linecap="round"/>
+  <path d="M256 320 C 250 360, 244 388, 256 414" fill="none" stroke="#fbf6ee" stroke-width="20" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f5c3a">
+  <meta name="description" content="Racines — construisez l'arbre de votre famille, gardez les photos et les voix des aînés, et n'oubliez plus un anniversaire.">
+  <title>Racines — L'arbre de votre famille</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Racines">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ======================= LANDING ======================= -->
+<div id="landing" class="landing">
+  <header class="landing-nav">
+    <a class="brand" href="#" aria-label="Racines">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="34" height="34"><circle cx="32" cy="32" r="32" fill="#1f5c3a"/><circle cx="32" cy="23" r="9" fill="#e0a526"/><circle cx="23" cy="28" r="7" fill="#c96f3b"/><circle cx="41" cy="28" r="7" fill="#c96f3b"/><rect x="29.5" y="29" width="5" height="14" rx="2" fill="#fbf6ee"/><path d="M32 42c-3 5-7 6-11 9M32 42c3 5 7 6 11 9M32 42c-1 6-1 9 0 12" fill="none" stroke="#fbf6ee" stroke-width="3.4" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-name">Racines</span>
+    </a>
+    <button class="btn btn-ghost" id="navOpenApp">Ouvrir mon arbre</button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Arbre familial · Mémoire · Transmission</p>
+      <h1>Rassemblez votre <em>famille</em>, d'hier à aujourd'hui.</h1>
+      <p class="lead">Construisez votre arbre généalogique avec vos proches, gardez les photos et les voix des aînés, et n'oubliez plus un anniversaire.</p>
+      <form class="family-form" id="familyForm" autocomplete="off">
+        <label class="sr-only" for="familyName">Votre nom de famille</label>
+        <input id="familyName" name="familyName" type="text" placeholder="Votre nom de famille" maxlength="60">
+        <button class="btn btn-primary" type="submit">Créer mon arbre</button>
+      </form>
+      <p class="family-hint" id="familyHint">Entrez votre nom de famille, puis commencez par vous-même.</p>
+      <ul class="hero-points">
+        <li>Facile à démarrer</li>
+        <li>Données gardées sur votre appareil</li>
+        <li>Un seul compte, ou aucun : tout reste chez vous</li>
+      </ul>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hv-card hv-a"><span class="hv-avatar" style="--c1:#c96f3b;--c2:#e0a526">J</span><div><strong>Papa Jean</strong><small>78 ans · Yaoundé</small></div></div>
+      <div class="hv-card hv-b"><span class="hv-avatar" style="--c1:#1f5c3a;--c2:#4c8f6a">E</span><div><strong>Esther</strong><small>Vous</small></div></div>
+      <div class="hv-card hv-c"><span class="hv-avatar" style="--c1:#8a4b8f;--c2:#c96f3b">M</span><div><strong>Mémé</strong><small>Voix enregistrée · 2:14</small></div><span class="hv-wave"><i></i><i></i><i></i><i></i><i></i></span></div>
+      <svg class="hv-links" viewBox="0 0 420 360" preserveAspectRatio="none"><path d="M210 170 C 210 210, 120 190, 100 250" fill="none" stroke="#b08968" stroke-width="2.5"/><path d="M210 170 C 210 220, 300 200, 320 250" fill="none" stroke="#b08968" stroke-width="2.5"/></svg>
+    </div>
+  </section>
+
+  <section class="landing-features">
+    <p class="eyebrow center">Tout pour garder la mémoire de la famille</p>
+    <h2 class="center">Simple, pour les petits-enfants comme pour les grands-parents.</h2>
+    <div class="feature-grid">
+      <article class="feature">
+        <div class="feature-icon" style="--bg:#e6f0e9;--fg:#1f5c3a">🌳</div>
+        <h3>L'arbre</h3>
+        <p>Chacun à sa place, et les liens se font tout seuls.</p>
+        <ul>
+          <li>Un proche ajouté en quelques secondes</li>
+          <li>« Quel lien avec lui ? » : la réponse en un clic</li>
+          <li>Plusieurs branches réunies dans un seul arbre</li>
+        </ul>
+      </article>
+      <article class="feature">
+        <div class="feature-icon" style="--bg:#f8e9df;--fg:#a8562a">🎙️</div>
+        <h3>Les souvenirs</h3>
+        <p>Les visages et les voix des aînés, gardés à l'abri.</p>
+        <ul>
+          <li>Photos et enregistrements audio sur chaque fiche</li>
+          <li>Une histoire de famille à raconter</li>
+          <li>Chaque fiche garde l'historique de ses changements</li>
+        </ul>
+      </article>
+      <article class="feature">
+        <div class="feature-icon" style="--bg:#fbf0d6;--fg:#8a6412">🎂</div>
+        <h3>Le calendrier</h3>
+        <p>N'oubliez plus les anniversaires, les mariages et les commémorations.</p>
+        <ul>
+          <li>Tout le calendrier de la famille, mois par mois</li>
+          <li>50 ans de mariage, 80 ans… les grands jours en avant</li>
+          <li>Mariages et souvenirs signalés chaque année</li>
+        </ul>
+      </article>
+      <article class="feature">
+        <div class="feature-icon" style="--bg:#e8ecf7;--fg:#334b8a">📍</div>
+        <h3>Les lieux</h3>
+        <p>D'où vient la famille, et jusqu'où elle est allée.</p>
+        <ul>
+          <li>Lieux de naissance rassemblés par village et par ville</li>
+          <li>Les migrations visibles d'une génération à l'autre</li>
+          <li>Toute la diaspora sur une seule page</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="landing-signature">
+    <div class="sig-text">
+      <p class="eyebrow">Notre fonction phare</p>
+      <h2>Chaque année, des souvenirs s'en vont avec nos aînés.</h2>
+      <p>Enregistrez la voix de Grand-mère aujourd'hui : ses chants, ses histoires du village. Racines les garde dans l'arbre, à côté de sa photo, pour vos enfants et vos petits-enfants.</p>
+      <button class="btn btn-primary" id="sigStart">Commencer avec ma famille</button>
+    </div>
+    <div class="sig-player" aria-hidden="true">
+      <div class="sig-avatar">M</div>
+      <div class="sig-meta"><strong>La voix de Grand-mère</strong><small>Enregistrée le 12 février · 2:14</small></div>
+      <div class="sig-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section class="landing-quote">
+    <blockquote>« Loin du pays, je ne connaissais de ma famille que des prénoms. J'ai partagé l'arbre avec mes cousins : ils ont ajouté les noms, les photos, et même le village de mon arrière-grand-père. »</blockquote>
+    <p>— Armelle, Lyon · originaire de Bafoussam</p>
+  </section>
+
+  <section class="landing-cta">
+    <h2>Prêt à planter votre arbre ?</h2>
+    <p>Commencez par vous-même, puis ajoutez vos parents. Le reste de la famille suivra.</p>
+    <button class="btn btn-primary btn-lg" id="ctaStart">Créer mon arbre</button>
+    <p class="cta-small">Racines fonctionne sur téléphone, tablette et ordinateur. Installez-la depuis votre navigateur, même hors ligne.</p>
+  </section>
+
+  <footer class="landing-footer">
+    <span>Racines — l'arbre de votre famille</span>
+    <span>Vos données restent sur votre appareil.</span>
+  </footer>
+</div>
+
+<!-- ======================= APP ======================= -->
+<div id="app" class="app" hidden>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="brand brand-btn" data-view="tree" aria-label="Accueil de l'arbre">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="32" height="32"><circle cx="32" cy="32" r="32" fill="#1f5c3a"/><circle cx="32" cy="23" r="9" fill="#e0a526"/><circle cx="23" cy="28" r="7" fill="#c96f3b"/><circle cx="41" cy="28" r="7" fill="#c96f3b"/><rect x="29.5" y="29" width="5" height="14" rx="2" fill="#fbf6ee"/><path d="M32 42c-3 5-7 6-11 9M32 42c3 5 7 6 11 9M32 42c-1 6-1 9 0 12" fill="none" stroke="#fbf6ee" stroke-width="3.4" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-name">Racines</span>
+      </button>
+      <nav class="tabs" aria-label="Navigation principale">
+        <button class="tab is-active" data-view="tree">Arbre</button>
+        <button class="tab" data-view="calendar">Calendrier</button>
+        <button class="tab" data-view="places">Lieux</button>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-primary btn-sm" id="addPersonTop">＋ Ajouter</button>
+      <button class="btn btn-ghost btn-sm" id="relationTop">Quel lien ?</button>
+      <div class="menu-wrap">
+        <button class="icon-btn" id="menuBtn" aria-label="Plus d'options" aria-haspopup="true" aria-expanded="false">⋯</button>
+        <div class="menu" id="menu" hidden>
+          <button id="installBtn" hidden>📲 Installer l'application</button>
+          <button id="exportZipBtn">🗜️ Exporter l'arbre en ZIP</button>
+          <button id="exportBtn">⬇️ Exporter mes données</button>
+          <button id="importBtn">⬆️ Importer une sauvegarde</button>
+          <button id="resetBtn" class="danger">🗑️ Effacer toutes les données</button>
+          <input type="file" id="importInput" accept="application/json,.json" hidden>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <section class="view" id="view-tree">
+      <div class="view-head">
+        <div>
+          <h1>L'arbre de la famille</h1>
+          <p class="view-sub" id="treeSub">Touchez une personne pour voir sa fiche.</p>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span><i class="dot dot-branch"></i> Filiation</span>
+          <span><i class="dot dot-union"></i> Union</span>
+          <span><i class="dot dot-root"></i> Vous</span>
+        </div>
+      </div>
+      <div class="tree-scroll">
+        <div id="treeCanvas" class="tree-canvas"></div>
+      </div>
+      <div id="treeEmpty" class="empty-card" hidden>
+        <div class="empty-icon">🌱</div>
+        <h3>Votre arbre commence ici</h3>
+        <p>Ajoutez vos parents, vos enfants ou votre conjoint : l'arbre se dessine tout seul.</p>
+        <button class="btn btn-primary" id="treeAddBtn">＋ Ajouter une personne</button>
+      </div>
+    </section>
+
+    <section class="view" id="view-calendar" hidden>
+      <div class="view-head">
+        <div>
+          <h1>Le calendrier de la famille</h1>
+          <p class="view-sub">Anniversaires, mariages et commémorations, mois par mois.</p>
+        </div>
+        <div class="cal-nav">
+          <button class="icon-btn" id="calPrev" aria-label="Mois précédent">‹</button>
+          <button class="btn btn-ghost btn-sm" id="calToday">Aujourd'hui</button>
+          <button class="icon-btn" id="calNext" aria-label="Mois suivant">›</button>
+        </div>
+      </div>
+      <h2 class="cal-title" id="calTitle"></h2>
+      <div class="cal-grid" id="calGrid"></div>
+      <h3 class="cal-sub">Les rendez-vous du mois</h3>
+      <div id="calEvents" class="cal-events"></div>
+    </section>
+
+    <section class="view" id="view-places" hidden>
+      <div class="view-head">
+        <div>
+          <h1>D'où vient la famille</h1>
+          <p class="view-sub">Les lieux de naissance rassemblés, génération après génération.</p>
+        </div>
+      </div>
+      <div id="placesGrid" class="places-grid"></div>
+      <div id="placesEmpty" class="empty-card" hidden>
+        <div class="empty-icon">📍</div>
+        <h3>Aucun lieu pour le moment</h3>
+        <p>Ajoutez un lieu de naissance sur une fiche : il apparaîtra ici.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottomnav" aria-label="Navigation mobile">
+    <button class="bn-item is-active" data-view="tree"><span>🌳</span>Arbre</button>
+    <button class="bn-item" data-view="calendar"><span>🎂</span>Calendrier</button>
+    <button class="bn-item bn-add" id="addPersonBottom" aria-label="Ajouter une personne">＋</button>
+    <button class="bn-item" data-view="places"><span>📍</span>Lieux</button>
+    <button class="bn-item" id="relationBottom"><span>🔗</span>Lien</button>
+  </nav>
+</div>
+
+<!-- ======================= MODAL ======================= -->
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-card" id="modalCard" role="document">
+    <button class="modal-close" data-close-modal aria-label="Fermer">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
