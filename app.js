@@ -1445,9 +1445,9 @@
       showLanding();
     }
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js').catch(() => { /* offline mode unavailable */ });
-      });
+      const registerSW = () => navigator.serviceWorker.register('sw.js').catch(() => { /* offline mode unavailable */ });
+      if (document.readyState === 'complete') registerSW();
+      else window.addEventListener('load', registerSW);
     }
   }
 
