@@ -1,4 +1,4 @@
-const CACHE = 'racines-v2';
+const CACHE = 'racines-v3';
 const FILES = [
   './',
   './index.html',
@@ -8,6 +8,8 @@ const FILES = [
   './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './icons/icon-maskable-512.png',
+  './icons/icon-180.png',
 ];
 
 self.addEventListener('install', (event) => {

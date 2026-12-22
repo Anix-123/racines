@@ -1,4 +1,5 @@
 // Generates PNG app icons (no dependencies).
+// Design matches icons/icon.svg: green rounded square, soft halo, tree with gold/terracotta canopy, cream trunk and roots.
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
@@ -42,7 +43,8 @@ function encodePNG(width, height, rgba) {
   return Buffer.concat([sig, chunk('IHDR', ihdr), chunk('IDAT', idat), chunk('IEND', Buffer.alloc(0))]);
 }
 
-const GREEN = [31, 92, 58], CREAM = [251, 246, 238], GOLD = [224, 165, 38], TERRA = [201, 111, 59], DARK = [20, 63, 40];
+const GREEN = [31, 92, 58], CREAM = [251, 246, 238], GOLD = [224, 165, 38], TERRA = [201, 111, 59];
+const HALO = [57, 111, 80]; // cream at 12% over green, as in the SVG
 
 function inRoundRect(x, y, x0, y0, x1, y1, r) {
   if (x < x0 || x > x1 || y < y0 || y > y1) return false;
@@ -50,42 +52,80 @@ function inRoundRect(x, y, x0, y0, x1, y1, r) {
   const cy = Math.max(y0 + r, Math.min(y, y1 - r));
   return (x - cx) ** 2 + (y - cy) ** 2 <= r * r;
 }
-function distSeg(px, py, ax, ay, bx, by) {
-  const dx = bx - ax, dy = by - ay;
-  const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)));
-  return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
-}
 function inCircle(x, y, cx, cy, r) { return (x - cx) ** 2 + (y - cy) ** 2 <= r * r; }
+function inRect(x, y, x0, y0, x1, y1, r) { return inRoundRect(x, y, x0, y0, x1, y1, r); }
+
+// distance from a point to a cubic bezier curve (sampled as a polyline)
+function cubicPoints(ax, ay, bx, by, cx, cy, dx, dy) {
+  const pts = [];
+  for (let i = 0; i <= 24; i++) {
+    const t = i / 24, m = 1 - t;
+    pts.push([
+      m * m * m * ax + 3 * m * m * t * bx + 3 * m * t * t * cx + t * t * t * dx,
+      m * m * m * ay + 3 * m * m * t * by + 3 * m * t * t * cy + t * t * t * dy,
+    ]);
+  }
+  return pts;
+}
+function distPolyline(px, py, pts) {
+  let best = Infinity;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [ax, ay] = pts[i], [bx, by] = pts[i + 1];
+    const dx = bx - ax, dy = by - ay;
+    const len2 = dx * dx + dy * dy;
+    const t = len2 ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / len2)) : 0;
+    const d = Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+    if (d < best) best = d;
+  }
+  return best;
+}
+
+// SVG path coordinates are in a 512x512 viewBox: divide by 512.
+const ROOTS = [
+  { pts: cubicPoints(256 / 512, 320 / 512, 236 / 512, 356 / 512, 200 / 512, 362 / 512, 170 / 512, 386 / 512), half: 11 / 512 },
+  { pts: cubicPoints(256 / 512, 320 / 512, 276 / 512, 356 / 512, 312 / 512, 362 / 512, 342 / 512, 386 / 512), half: 11 / 512 },
+  { pts: cubicPoints(256 / 512, 320 / 512, 250 / 512, 360 / 512, 244 / 512, 388 / 512, 256 / 512, 414 / 512), half: 10 / 512 },
+];
 
 // normalized shape test (u,v in 0..1) -> [r,g,b,a]
-function sample(u, v) {
-  if (!inRoundRect(u, v, 0, 0, 1, 1, 0.22)) return [0, 0, 0, 0];
+// opts: { radius: corner radius (0 = full square), scale: drawing scale around center }
+function sample(u, v, opts) {
+  const radius = opts.radius;
+  if (radius > 0 && !inRoundRect(u, v, 0, 0, 1, 1, radius)) return [0, 0, 0, 0];
   let col = GREEN;
-  if (inCircle(u, v, 0.5, 0.53, 0.24)) col = DARK;
+
+  // scale around center (maskable safe zone)
+  const s = opts.scale || 1;
+  const x = 0.5 + (u - 0.5) / s, y = 0.5 + (v - 0.5) / s;
+
+  // halo behind the tree
+  if (inCircle(x, y, 256 / 512, 196 / 512, 120 / 512)) col = HALO;
+
   // roots (drawn under trunk)
-  const rw = 0.045;
-  if (distSeg(u, v, 0.5, 0.62, 0.33, 0.78) < rw) col = CREAM;
-  if (distSeg(u, v, 0.5, 0.62, 0.67, 0.78) < rw) col = CREAM;
-  if (distSeg(u, v, 0.5, 0.62, 0.5, 0.83) < rw) col = CREAM;
-  // trunk
-  if (u >= 0.465 && u <= 0.535 && v >= 0.44 && v <= 0.66) col = CREAM;
-  // canopy
-  if (inCircle(u, v, 0.5, 0.30, 0.115)) col = GOLD;
-  if (inCircle(u, v, 0.375, 0.385, 0.085)) col = TERRA;
-  if (inCircle(u, v, 0.625, 0.385, 0.085)) col = TERRA;
-  if (inCircle(u, v, 0.5, 0.425, 0.10)) col = GOLD;
+  for (const root of ROOTS) {
+    if (distPolyline(x, y, root.pts) < root.half) col = CREAM;
+  }
+  // trunk: rect x=240 y=236 w=32 h=96 rx=12
+  if (inRect(x, y, 240 / 512, 236 / 512, 272 / 512, 332 / 512, 12 / 512)) col = CREAM;
+
+  // canopy (same order as the SVG)
+  if (inCircle(x, y, 256 / 512, 150 / 512, 58 / 512)) col = GOLD;
+  if (inCircle(x, y, 196 / 512, 196 / 512, 46 / 512)) col = TERRA;
+  if (inCircle(x, y, 316 / 512, 196 / 512, 46 / 512)) col = TERRA;
+  if (inCircle(x, y, 256 / 512, 216 / 512, 52 / 512)) col = GOLD;
+
   return [col[0], col[1], col[2], 255];
 }
 
-function render(size) {
-  const SS = 3;
+function render(size, opts) {
+  const SS = 4;
   const buf = Buffer.alloc(size * size * 4);
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
       let r = 0, g = 0, b = 0, a = 0;
       for (let sy = 0; sy < SS; sy++) for (let sx = 0; sx < SS; sx++) {
         const u = (x + (sx + 0.5) / SS) / size, v = (y + (sy + 0.5) / SS) / size;
-        const c = sample(u, v);
+        const c = sample(u, v, opts);
         const af = c[3] / 255;
         r += c[0] * af; g += c[1] * af; b += c[2] * af; a += af;
       }
@@ -101,7 +141,16 @@ function render(size) {
 }
 
 const dir = path.join(__dirname, '..', 'icons');
-for (const size of [192, 512]) {
-  fs.writeFileSync(path.join(dir, `icon-${size}.png`), render(size));
-  console.log(`icons/icon-${size}.png written`);
+const jobs = [
+  // rounded icon, transparent corners: "any" icons and favicons
+  { file: 'icon-192.png', size: 192, opts: { radius: 112 / 512, scale: 1 } },
+  { file: 'icon-512.png', size: 512, opts: { radius: 112 / 512, scale: 1 } },
+  // full-bleed square, drawing in the central 80% safe zone: Android maskable
+  { file: 'icon-maskable-512.png', size: 512, opts: { radius: 0, scale: 0.8 } },
+  // full-bleed square: iOS home screen (iOS rounds the corners itself)
+  { file: 'icon-180.png', size: 180, opts: { radius: 0, scale: 1 } },
+];
+for (const job of jobs) {
+  fs.writeFileSync(path.join(dir, job.file), render(job.size, job.opts));
+  console.log(`icons/${job.file} written`);
 }
