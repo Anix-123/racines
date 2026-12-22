@@ -2,6 +2,11 @@
 
 Application web multiplateforme (PWA) en français pour construire l'arbre de votre famille et garder ses souvenirs. Toutes les données restent sur l'appareil : aucun serveur, aucun compte.
 
+**En ligne : <https://anix-123.github.io/racines/>**
+
+- Sur téléphone : ouvrez le lien, puis installez l'application (Chrome Android : menu ⋮ → « Installer l'application » ; iPhone Safari : Partager → « Sur l'écran d'accueil »).
+- Les données restent sur chaque appareil : celles d'un appareil ne sont pas partagées avec un autre.
+
 ## Fonctionnalités
 
 - **Arbre généalogique** : parents, conjoints, enfants, dessin automatique par générations.
@@ -13,7 +18,7 @@ Application web multiplateforme (PWA) en français pour construire l'arbre de vo
 - **Sauvegarde** : export JSON réimportable, export de tout l'arbre en ZIP (personnes, photos, voix, liens), import, effacement.
 - **Hors-ligne** : installable sur téléphone et ordinateur, fonctionne sans Internet après le premier chargement.
 
-## Lancer sur Windows
+## Lancer sur Windows (hors ligne, sur votre PC)
 
 1. Installez [Node.js](https://nodejs.org) (version LTS).
 2. Copiez le dossier du projet sur votre PC.
