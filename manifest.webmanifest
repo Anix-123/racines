@@ -1,0 +1,17 @@
+{
+  "name": "Racines — L'arbre de votre famille",
+  "short_name": "Racines",
+  "description": "Construisez l'arbre de votre famille, gardez les photos et les voix des aînés, et n'oubliez plus un anniversaire.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fbf6ee",
+  "theme_color": "#1f5c3a",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
