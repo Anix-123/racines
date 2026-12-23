@@ -1,3 +1,12 @@
 node_modules/
 *.zip
 .DS_Store
+
+# Configuration locale de l'API PHP (identifiants MySQL)
+api/config.php
+
+# Dépendances et fichiers locaux Flutter
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
