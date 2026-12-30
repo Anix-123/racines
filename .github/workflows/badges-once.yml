@@ -1,0 +1,44 @@
+name: badges-once
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  badges:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ajouter les badges
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("README.md")
+          text = p.read_text(encoding="utf-8")
+          if "img.shields.io" in text:
+              print("Badges deja presents")
+          else:
+              lic = "[![Licence](https://img.shields.io/github/license/Anix-123/racines?label=licence)](LICENSE)" if Path("LICENSE").exists() else "[![Licence : à définir](https://img.shields.io/badge/licence-%C3%A0%20d%C3%A9finir-lightgrey)](#)"
+              badges = lic + "\n" + '''[![Langages : JS, Flutter, PHP](https://img.shields.io/badge/langages-JS%20%7C%20Flutter%20%7C%20PHP-orange)](#)
+          [![Site en ligne](https://img.shields.io/badge/site-en%20ligne-2ea44f)](https://anix-123.github.io/racines/)
+          [![Dernier commit](https://img.shields.io/github/last-commit/Anix-123/racines?label=mise%20%C3%A0%20jour)](https://github.com/Anix-123/racines/commits/main)'''
+              lines = text.splitlines()
+              for i, line in enumerate(lines):
+                  if line.startswith("# "):
+                      rest = lines[i+1:]
+                      while rest and rest[0].strip() == "":
+                          rest.pop(0)
+                      lines = lines[:i+1] + [""] + badges.splitlines() + [""] + rest
+                      break
+              p.write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+      - name: Commit et push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if git diff --cached --quiet; then
+            echo "Aucun changement"
+          else
+            git commit -m "docs: ajoute des badges d'etat au README"
+            git push
+          fi
