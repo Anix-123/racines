@@ -1,5 +1,10 @@
 # Racines — l'arbre de votre famille
 
+[![Licence](https://img.shields.io/github/license/Anix-123/racines?label=licence)](LICENSE)
+[![Langages : JS, Flutter, PHP](https://img.shields.io/badge/langages-JS%20%7C%20Flutter%20%7C%20PHP-orange)](#)
+[![Site en ligne](https://img.shields.io/badge/site-en%20ligne-2ea44f)](https://anix-123.github.io/racines/)
+[![Dernier commit](https://img.shields.io/github/last-commit/Anix-123/racines?label=mise%20%C3%A0%20jour)](https://github.com/Anix-123/racines/commits/main)
+
 Application familiale en français pour construire l'arbre de votre famille et garder ses souvenirs : fiches, photos, voix des aînés, calendrier, lieux, calcul de parenté.
 
 Le dépôt contient **deux versions** :
