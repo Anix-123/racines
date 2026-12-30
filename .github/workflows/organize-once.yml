@@ -17,9 +17,9 @@ jobs:
               subprocess.run(['git', 'mv', 'DEPLOIEMENT-ALWAYSDATA.md', 'docs/DEPLOIEMENT-ALWAYSDATA.md'], check=True)
           pat = re.compile(r'(?<!docs/)DEPLOIEMENT-ALWAYSDATA\.md')
           for root, dirs, files in os.walk('.'):
-              dirs[:] = [d for d in dirs if d not in ('.git', 'node_modules', 'mobile', 'build', '.dart_tool')]
+              dirs[:] = [d for d in dirs if d not in ('.git', '.github', 'node_modules', 'mobile', 'build', '.dart_tool')]
               for fn in files:
-                  if fn.endswith(('.md', '.html', '.js', '.json', '.txt', '.yml', '.yaml')):
+                  if fn.endswith(('.md', '.html', '.js', '.json', '.txt')):
                       p = os.path.join(root, fn)
                       try:
                           s = open(p, encoding='utf-8').read()
