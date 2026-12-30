@@ -8,7 +8,7 @@ Le dépôt contient **deux versions** :
 2. **Version multiplateforme Dart/Flutter + API PHP/MySQL** — pour Alwaysdata, avec comptes e-mail / mot de passe et partage de l'arbre entre les appareils de la famille :
    - `mobile/` : application Flutter (web, Android, iOS, ordinateur) ;
    - `api/` : API REST en PHP et base MySQL (à gérer avec phpMyAdmin).
-   Guide pas à pas : [DEPLOIEMENT-ALWAYSDATA.md](DEPLOIEMENT-ALWAYSDATA.md).
+   Guide pas à pas : [docs/DEPLOIEMENT-ALWAYSDATA.md](docs/DEPLOIEMENT-ALWAYSDATA.md).
 
 ## Version web locale (racine)
 
@@ -63,7 +63,7 @@ Points d'entrée :
 - `api/schema.sql` : tables MySQL à importer dans phpMyAdmin.
 - `api/config.example.php` : modèle de configuration (à copier en `api/config.php`, non versionné).
 
-Voir [DEPLOIEMENT-ALWAYSDATA.md](DEPLOIEMENT-ALWAYSDATA.md) pour la mise en ligne complète.
+Voir [docs/DEPLOIEMENT-ALWAYSDATA.md](docs/DEPLOIEMENT-ALWAYSDATA.md) pour la mise en ligne complète.
 
 ## Données
 
